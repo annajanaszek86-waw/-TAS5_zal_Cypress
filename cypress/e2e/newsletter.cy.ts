@@ -1,8 +1,9 @@
 import { faker } from "@faker-js/faker";
+import { parameters } from "../fixtures/parameters";
 
 describe("Newsletter", () => {
   it("wpisuje i weryfikuje adres e-mail wygenerowany przez Faker", () => {
-    const email = faker.internet.email({ provider: "example.com" }).toLowerCase();
+    const email = faker.internet.email({ provider: parameters.newsletter.emailProvider }).toLowerCase();
 
     cy.visit("/");
     cy.acceptCookiesIfVisible();
@@ -25,4 +26,3 @@ describe("Newsletter", () => {
     cy.screenshot("newsletter_faker_email_entered");
   });
 });
-

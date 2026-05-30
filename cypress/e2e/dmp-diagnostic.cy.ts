@@ -1,10 +1,7 @@
-const pages = [
-  { name: "home_page", path: "/" },
-  { name: "collection_page", path: "/collections/dom/oswietlenie" }
-];
+import { parameters } from "../fixtures/parameters";
 
 describe("Diagnostyka Mediarithmics", () => {
-  pages.forEach(({ name, path }) => {
+  parameters.dmp.pages.forEach(({ name, path }) => {
     it(`zbiera informacje DMP dla ${name}`, () => {
       const requests: string[] = [];
 
@@ -24,11 +21,10 @@ describe("Diagnostyka Mediarithmics", () => {
           return;
         }
 
-        expect(requests.some((url) => url.includes("$site_token=pepco-24-pl"))).to.equal(true);
+        expect(requests.some((url) => url.includes(`$site_token=${parameters.dmp.expectedSiteToken}`))).to.equal(true);
       });
 
       cy.screenshot(`dmp_diagnostic_${name}`);
     });
   });
 });
-

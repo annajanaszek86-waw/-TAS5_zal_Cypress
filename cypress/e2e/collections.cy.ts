@@ -1,18 +1,7 @@
-const collections = [
-  {
-    name: "zwroty_oswietlenie",
-    path: "/collections/dom/oswietlenie",
-    expectedReturnUrl: "/centrum-pomocy/zwroty"
-  },
-  {
-    name: "zwroty_chlopiec",
-    path: "/collections/dziecko/chlopiec-92-134",
-    expectedReturnUrl: "pepco-privacy.my.onetrust.com/policies"
-  }
-];
+import { parameters } from "../fixtures/parameters";
 
 describe("Kolekcje i zasady zwrotu", () => {
-  collections.forEach(({ name, path, expectedReturnUrl }) => {
+  parameters.collections.forEach(({ name, path, expectedReturnUrl }) => {
     it(`otwiera zasady zwrotu dla ${name}`, () => {
       cy.visit(path);
       cy.acceptCookiesIfVisible();
@@ -40,4 +29,3 @@ describe("Kolekcje i zasady zwrotu", () => {
     });
   });
 });
-

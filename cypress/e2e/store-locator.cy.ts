@@ -1,9 +1,5 @@
 import { faker } from "@faker-js/faker";
-
-type CityFixture = {
-  name: string;
-  city: string;
-};
+import { parameters } from "../fixtures/parameters";
 
 const searchInput = "input[placeholder*='lokalizacj'], input[type='search'], input[name='search']";
 
@@ -29,19 +25,15 @@ function searchStore(city: string): void {
 }
 
 describe("Lokalizator sklepow", () => {
-  before(() => {
-    cy.fixture<CityFixture[]>("store-locator-cities").as("cities");
-  });
-
-  it("wyszukuje sklepy dla miast z fixture JSON", function () {
-    this.cities.forEach(({ name, city }: CityFixture) => {
+  it("wyszukuje sklepy dla miast z pliku parameters", () => {
+    parameters.storeLocator.fixtureCities.forEach(({ name, city }) => {
       searchStore(city);
       cy.screenshot(`store_locator_fixture_favorite_${name}`);
     });
   });
 
   it("wyszukuje sklep dla losowego miasta", () => {
-    const city = faker.helpers.arrayElement(["Warszawa", "Krakow", "Gdansk", "Poznań"]);
+    const city = faker.helpers.arrayElement(parameters.storeLocator.randomCities);
     searchStore(city);
     cy.screenshot("random_city_favorite_store");
   });

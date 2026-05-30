@@ -6,12 +6,15 @@
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run --browser chrome",
+    "cy:run-cloud": "cypress run --record --browser chrome",
     "test": "npm run cy:run"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.1.0",
+    "@types/node": "^25.9.1",
     "cypress": "^15.15.0",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "prettier": "^3.8.3",
     "typescript": "^5.9.3"
   }
 }
-

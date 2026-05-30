@@ -1,3 +1,5 @@
+import { parameters } from "../fixtures/parameters";
+
 describe("Pepco Club", () => {
   beforeEach(() => {
     cy.visit("/pepco-club");
@@ -10,7 +12,7 @@ describe("Pepco Club", () => {
       .filter(":visible")
       .first()
       .should("have.attr", "href")
-      .and("include", "apps.apple.com");
+      .and("include", parameters.pepcoClub.appStoreDomain);
     cy.screenshot("pepco_club_app_store_link");
   });
 
@@ -19,8 +21,7 @@ describe("Pepco Club", () => {
       .filter(":visible")
       .first()
       .should("have.attr", "href")
-      .and("include", "play.google.com");
+      .and("include", parameters.pepcoClub.googlePlayDomain);
     cy.screenshot("pepco_club_google_play_link");
   });
 });
-

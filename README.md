@@ -40,3 +40,12 @@ npm run cy:open
 
 Diagnostyka DMP nie blokuje suity, jeśli zewnętrzny tag nie wyśle requestu w danym przebiegu.
 
+## Parametry
+
+Najważniejsze dane testowe można zmieniać centralnie w pliku:
+
+```text
+cypress/fixtures/parameters.ts
+```
+
+Znajdują się tam m.in. miasta dla lokalizatora, ścieżki kolekcji, domeny sklepów aplikacji, provider e-mail oraz token DMP. Plik `store-locator-cities.json` pozostaje dodatkowym przykładem danych w formacie fixture JSON.
