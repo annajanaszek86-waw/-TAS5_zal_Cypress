@@ -1,0 +1,17 @@
+{
+  "name": "tas5-zal-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testy automatyczne strony Pepco w Cypress i TypeScript",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser chrome",
+    "test": "npm run cy:run"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "cypress": "^15.15.0",
+    "typescript": "^5.9.3"
+  }
+}
+
