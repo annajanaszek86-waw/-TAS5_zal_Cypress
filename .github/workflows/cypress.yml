@@ -1,0 +1,41 @@
+name: Cypress E2E
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  cypress-run:
+    name: Cypress tests
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Run Cypress tests and record in Cypress Cloud
+        id: cypress
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+          record: true
+        env:
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print Cypress Cloud URL
+        if: always()
+        run: echo "Cypress Cloud results:${{ steps.cypress.outputs.resultsUrl }}"
+
+      - name: Upload Cypress artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-artifacts-${{ github.run_attempt }}
+          path: |
+            cypress/screenshots
+            cypress/videos
+            cypress/reports
+          if-no-files-found: ignore

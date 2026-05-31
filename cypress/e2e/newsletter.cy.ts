@@ -13,7 +13,7 @@ describe("Newsletter", () => {
       .first()
       .scrollIntoView()
       .clear()
-      .type(email)
+      .type(email, { delay: 25 })
       .should("have.value", email);
 
     cy.get("#subscriberEmail").then(($checkbox) => {
